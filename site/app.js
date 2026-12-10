@@ -1,3 +1,15 @@
+MessageUser = [];
+
+function parsingMessageUser(value) {
+    MessageUser.push(value); 
+}
+
+function showMessageUser(value, i) {
+    for (i = 0; i < MessageUser.length;) {
+         
+    }
+}
+
 const timeTypeObject = {
     s: 1000,
     m: 60 * 1000,
@@ -14,6 +26,7 @@ const textInput = document.querySelector("#reminder-text");
 const intervalInput = document.querySelector("#interval");
 const unitInput = document.querySelector("#unit");
 const status = document.querySelector("#status");
+const cnopkaProcloeNapominanie = document.querySelector("#ButtonNapominanie");
 
 textInput.addEventListener("input", () => {
     saveText = textInput.value;
@@ -41,7 +54,7 @@ form.addEventListener("submit", (event) => {
 
     if (saveText === "") {
         status.textContent = "Напишите текст напоминания.";
-        return;
+        return;        
     }
 
     if (intervalInput.value === "") {
@@ -66,6 +79,8 @@ form.addEventListener("submit", (event) => {
     deadline = Date.now() + time;
 
     const reminderText = saveText;
+
+    parsingMessageUser(reminderText);
 
     setTimeout(() => {
         status.textContent = `Напоминаю: ${reminderText}`;
