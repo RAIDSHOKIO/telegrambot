@@ -20,28 +20,6 @@
   --error: #a32222;
 }
 
-[data-theme="dark"] {
-  color-scheme: dark;
-  --ink: #ededeb;
-  --inverse: #0d0d0d;
-  --muted: #9b9b96;
-  --line: #333330;
-  --paper: #0d0d0d;
-  --surface: #151515;
-  --surface-input: #101010;
-  --surface-preset: #151515;
-  --line-input: #3b3b38;
-  --line-preset: #333330;
-  --text-soft: #aaa;
-  --text-faint: #8f8f8a;
-  --text-placeholder: #6f6f6b;
-  --text-preset: #c9c9c5;
-  --status-dot: #777;
-  --hover: #d8d8d3;
-  --focus: #c8c8c3;
-  --error: #e06b6b;
-}
-
 * {
   box-sizing: border-box;
 }
@@ -121,34 +99,6 @@ body {
   display: flex;
   align-items: center;
   gap: 24px;
-}
-
-.theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  height: 34px;
-  padding: 0 11px;
-  border: 1px solid var(--ink);
-  background: transparent;
-  color: var(--ink);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: .12em;
-  cursor: pointer;
-}
-
-.theme-toggle:hover {
-  background: var(--ink);
-  color: var(--inverse);
-}
-
-.theme-toggle__icon {
-  width: 13px;
-  height: 13px;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  background: linear-gradient(90deg, currentColor 0 50%, transparent 50% 100%);
 }
 
 .layout {
@@ -579,13 +529,6 @@ a:focus-visible {
 
   .card-head h2 {
     font-size: 22px;
-  }
-
-  .theme-toggle {
-    height: 32px;
-    padding: 0 9px;
-    gap: 7px;
-    font-size: 8px;
   }
 
   .footer span:last-child {
