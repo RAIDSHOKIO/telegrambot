@@ -6,8 +6,9 @@ function parsingMessageUser(value) {
 
 function showMessageUser(value, i) {
     for (i = 0; i < MessageUser.length;) {
-        
+        value += (i + 1) + ". " + MessageUser[i] + "\n";
     }
+    return value;
 }
 
 const timeTypeObject = {
@@ -27,6 +28,7 @@ const intervalInput = document.querySelector("#interval");
 const unitInput = document.querySelector("#unit");
 const status = document.querySelector("#status");
 const cnopkaProcloeNapominanie = document.querySelector("#ButtonNapominanie");
+const modalText = document.querySelector("#modal-text");
 
 textInput.addEventListener("input", () => {
     saveText = textInput.value;
@@ -42,6 +44,10 @@ presetButtons.forEach((button) => {
         unitInput.value = button.dataset.unit;
     });
 });
+
+cnopkaProcloeNapominanie.addEventListener("click", () => {
+    showMessageUser();
+}); 
 
 form.addEventListener("submit", (event) => {
     event.preventDefault();
