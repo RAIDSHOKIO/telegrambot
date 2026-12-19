@@ -5,11 +5,13 @@ function parsingMessageUser(value) {
 }
 
 function showMessageUser(value, i) {
+    value = "";
     for (i = 0; i < MessageUser.length;) {
         value += (i + 1) + ". " + MessageUser[i] + "\n";
-    }
+        i++;
+    }   
     return value;
-}
+}   
 
 const timeTypeObject = {
     s: 1000,
@@ -27,8 +29,13 @@ const textInput = document.querySelector("#reminder-text");
 const intervalInput = document.querySelector("#interval");
 const unitInput = document.querySelector("#unit");
 const status = document.querySelector("#status");
+
 const cnopkaProcloeNapominanie = document.querySelector("#ButtonNapominanie");
+
 const modalText = document.querySelector("#modal-text");
+const modal = document.querySelector("#modal");
+
+const modalOk = document.querySelector("#modal-ok");
 
 textInput.addEventListener("input", () => {
     saveText = textInput.value;
@@ -46,12 +53,17 @@ presetButtons.forEach((button) => {
 });
 
 cnopkaProcloeNapominanie.addEventListener("click", () => {
-    showMessageUser();
-}); 
+    const parsinginfoUser = showMessageUser();
+    modalText.textContent = parsinginfoUser;
+    modal.classList.add("is-open");
+});
+
+modalOk.addEventListener("click", () => {
+    modal.classList.remove("is-open");
+})
 
 form.addEventListener("submit", (event) => {
-    event.preventDefault();
-
+        event.preventDefault();
     if (timeBoolean === false) {
         saveText = textInput.value;
 
